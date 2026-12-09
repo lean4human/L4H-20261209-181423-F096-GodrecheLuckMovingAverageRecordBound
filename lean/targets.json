@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-181423-F096-GodrecheLuckMovingAverageRecordBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $Y_j=X_{j-1}+X_j$ for $j\\ge 2$. The probability of a strict record at time $n\\ge 3$ is\n$$\nQ_n=\\Pr\\bigl(Y_n>\\max\\{Y_2,\\ldots,Y_{n-1}\\}\\bigr).\n$$\nIs it true that for every common law in the assumptions and every integer $n\\ge 3$,\n$$\nQ_n\\le \\frac{3}{2n}\\,?\n$$",
+          "title": "Godrèche–Luck upper bound for two-term moving-average record probabilities",
+          "value": "Adjacent windows share an observation, so their sums are dependent. This bound limits the chance of a record at a fixed time uniformly over the parent law, without assuming any particular tail behavior. The source's universal values $Q_3=1/2$ and $Q_4=3/8$ attain the bound."
+        },
+        "zh": {
+          "statement": "对 $j\\ge 2$，令 $Y_j=X_{j-1}+X_j$。在时刻 $n\\ge 3$ 严格打破纪录的概率为\n$$\nQ_n=\\Pr\\bigl(Y_n>\\max\\{Y_2,\\ldots,Y_{n-1}\\}\\bigr).\n$$\n对于满足假设的每一种共同分布和每个整数 $n\\ge 3$，是否都有\n$$\nQ_n\\le \\frac{3}{2n}\\,?\n$$",
+          "title": "Godrèche–Luck 两项滑动平均破纪录概率上界",
+          "value": "相邻窗口共享一项观测值，因此窗口和彼此相关。这个上界对任意满足假设的共同分布都适用，无须限制分布的尾部。原文给出的普适值 $Q_3=1/2$ 和 $Q_4=3/8$ 均达到该上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Claude Godrèche",
+          "Jean-Marc Luck"
+        ],
+        "locator": "arXiv:1907.07598v2, §6.6, p. 31, final paragraph after Eq. (6.33), “Finally, the data shown in figure 1 suggest that (6.33) provides an absolute upper bound for Qn.” The strict record event and n ≥ 3 appear on p. 30.",
+        "path": "README.md",
+        "prior_credit": "Godrèche and Luck give the universal values at n = 3 and n = 4 in §2.6 and derive Eq. (6.33) in the exponentially broad limit. They suggest the uniform finite-sample upper bound in §6.6. The cited TrureTuring theorem proves the bound for all atomless probability laws on ℝ, including every density law in the source question.",
+        "revision": "a3055c31bfe2b0bcad5a6dd3c73816528919b56b",
+        "sha256": "751cc1487da9afe72ee8728a57478f6b8c6f3175a1e11bb43125419842b798ed"
+      },
+      "state": "preparing",
+      "target_digest": "acd76ccb3ec73f7b6e81bb6e064a42fbc820a343f7a8c30c74bc77478603e27d"
+    }
+  }
 }
