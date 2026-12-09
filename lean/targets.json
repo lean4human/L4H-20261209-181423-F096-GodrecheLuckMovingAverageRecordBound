@@ -24,6 +24,30 @@
           "value": "相邻窗口共享一项观测值，因此窗口和彼此相关。这个上界对任意满足假设的共同分布都适用，无须限制分布的尾部。原文给出的普适值 $Q_3=1/2$ 和 $Q_4=3/8$ 均达到该上界。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 3 only Y_2 precedes Y_3. Equations (2.23)–(2.24) give Q_3 = 1/2 and Q_4 = 3/8. The excluded case n = 2 has Q_2 = 1 by (2.22).",
+        "correspondence": {
+          "conclusion": "For every such common law and every sample length n ≥ 3, Q_n is at most 3/(2n). The terminal-record comparison itself is strict.",
+          "correspondence": "The coordinate x(k) represents X_{k+1}. The guards on i run through ends of Y_2 to Y_{n−1}, and coordinates n−2 and n−1 give Y_n. The product-law measure of those strict comparisons is exactly Q_n.",
+          "definitions": "Equation (1.4) defines Y_j = X_{j−1} + X_j, and §6.6 p. 30 specifies Q_n as the probability that Y_n strictly exceeds every earlier complete sum.",
+          "hypotheses": "The source takes positive iid real observations with a common density in §1 pp. 1–3. The target uses a probability measure on ℝ with zero mass on (−∞,0], given by a nonnegative measurable Lebesgue density, and n ≥ 3.",
+          "reviewer": "site-review-npouzP-xFpuy5uDvuNHEIyODuZRIyDUPq9nO9ML-Cu4",
+          "scope": "The frozen proposition concerns the width-two finite-sample upper bound. The θ → 0 uniform limit, higher-window conjectures and tail-dependent asymptotic statements are separate problems.",
+          "source_statement": "ArXiv:1907.07598v2 §6.6, pp. 30–31. Equation (6.33) gives the fixed-length exponentially broad limit. The closing paragraph proposes the same expression as an absolute upper bound for Q_n."
+        },
+        "dependencies": "The target uses Mathlib finite product measure, Lebesgue measure, withDensity and real arithmetic. The separate fixed TrureTuring solution uses atomlessness inherited from the density and the identical strict record event.",
+        "domains": "The density is a real-valued measurable nonnegative function on ℝ. Samples belong to Fin n → ℝ and are distributed according to the n-fold product of μ. The range n ≥ 3 is integral.",
+        "evidence": {
+          "audit_sha256": "745ff8636f1177b96fc6d61872532e57bec8df24f1622855c8ddc498adb8a02f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "144c8a3eb60ba14a675d7216ee47673e06736d80b587cddacc4cf1e938b2c638"
+        },
+        "nonvacuity": "The uniform law on (0,1), represented by the indicator of that interval, has mass one, a nonnegative measurable Lebesgue density and no mass on the nonpositive ray. All n ≥ 3 are admissible for that law.",
+        "preparer": "site-publication-a3055c31bfe2b0bcad5a6dd3c73816528919b56b",
+        "reviewer": "site-review-npouzP-xFpuy5uDvuNHEIyODuZRIyDUPq9nO9ML-Cu4",
+        "source_sha256": "751cc1487da9afe72ee8728a57478f6b8c6f3175a1e11bb43125419842b798ed",
+        "target_digest": "acd76ccb3ec73f7b6e81bb6e064a42fbc820a343f7a8c30c74bc77478603e27d"
+      },
       "source": {
         "authors": [
           "Claude Godrèche",
@@ -35,7 +59,7 @@
         "revision": "a3055c31bfe2b0bcad5a6dd3c73816528919b56b",
         "sha256": "751cc1487da9afe72ee8728a57478f6b8c6f3175a1e11bb43125419842b798ed"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "acd76ccb3ec73f7b6e81bb6e064a42fbc820a343f7a8c30c74bc77478603e27d"
     }
   }
