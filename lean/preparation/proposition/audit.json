@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first complete pair uses coordinates 0 and 1. At n = 3, the first pair and the last pair share coordinate 1.",
+      "clause": "two-term-windows",
+      "conclusion": "Both sides of the Lean comparison are the two consecutive-observation sums used in the frozen and source definitions.",
+      "definitions": "Under x(k) = X_{k+1}, the pair x(i−1) + x(i) is Y_{i+1} and the terminal pair x(n−2) + x(n−1) is Y_n.",
+      "dependencies": "The index witnesses use Fin bounds and natural arithmetic. Division of every window by the positive constant 2 preserves their order.",
+      "hypotheses": "The same coordinate vector supplies all sums. Neighboring windows share a coordinate, as in the original dependent sequence.",
+      "nonvacuity": "Any finite real sample with at least three entries yields both a previous full window and the terminal full window.",
+      "quantifiers": "The definition applies at every complete window j ≥ 2. For a sample of length n the earlier right endpoints are j = i.val + 1 and the terminal one is n.",
+      "scope_and_credit": "ArXiv v2 §1 Eq. (1.4) defines these sums and p. 2 explains the normalization. The width here is exactly two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 3 there is exactly one comparison, Y_2 < Y_3. Under positive support Y_2 exceeds Y_1 almost surely.",
+      "clause": "strict-record",
+      "conclusion": "The conjunction of these comparisons is equivalent to Y_n exceeding the maximum of the earlier complete sums.",
+      "definitions": "Q_n is the real value of the product measure of the event that every earlier sum is strictly smaller than the terminal sum.",
+      "dependencies": "The event is a finite intersection of measurable strict comparisons of real coordinate sums. Its probability is finite under the product probability law.",
+      "hypotheses": "With n ≥ 3 the finite list Y_2 through Y_{n−1} is nonempty. Each inequality is strict and excludes a tie with the terminal window.",
+      "nonvacuity": "For the uniform law on (0,1) at n = 3, the event is X_1 < X_3 and has probability one half.",
+      "quantifiers": "The guarded universal ranges over precisely 1 ≤ i.val ≤ n−2, so the comparison covers each earlier full window once.",
+      "scope_and_credit": "ArXiv v2 p. 30 §6.6 states this event explicitly. The first-complete-window convention is also given with Eq. (1.9).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 3 this supplies three independent observations, even though the two sums formed from them are dependent.",
+      "clause": "iid-product",
+      "conclusion": "Integrating the record event under this joint law gives the iid-sample probability specified by the source.",
+      "definitions": "Measure.pi with the constant family μ gives the joint law of n independent, identically distributed real observations.",
+      "dependencies": "The finite product is formed from a real probability measure on each coordinate. A finite marginal suffices because the event uses only X_1 through X_n.",
+      "hypotheses": "The law μ must satisfy the probability, positivity and density conditions in the frozen statement and its other clauses.",
+      "nonvacuity": "An iid sample from the uniform law on (0,1) meets the product-law premise at every target length.",
+      "quantifiers": "For each finite sample length n, all n coordinate laws in the product are the same μ.",
+      "scope_and_credit": "ArXiv v2 §1 pp. 1–2 stipulates iid parent variables. The common law may vary across applications of the inequality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The ray includes zero. Positive support also makes the incomplete first sum irrelevant once the first complete sum exists.",
+      "clause": "positive-probability-law",
+      "conclusion": "These conditions restrict the common law in the universal bound to the positive real probability laws with the stated density.",
+      "definitions": "Set.Iic 0 is the closed lower ray (−∞,0]. Its mass vanishes exactly when a draw is positive almost surely.",
+      "dependencies": "The target uses the Mathlib probability-measure predicate and the standard Borel half-line on ℝ.",
+      "hypotheses": "IsProbabilityMeasure μ requires total mass one, and the additional zero-mass condition gives the source positivity premise.",
+      "nonvacuity": "Lebesgue measure restricted to (0,1) has mass one and zero mass on the nonpositive ray.",
+      "quantifiers": "The implication is asserted for every eligible real probability measure μ, with no fixed choice of law.",
+      "scope_and_credit": "ArXiv v2 §1 p. 1 assumes positive Xi throughout. The cited upstream theorem allows all atomless real probability laws.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The indicator density on (0,1) is allowed. Modifying a density representative on a Lebesgue-null set leaves the measure unchanged.",
+      "clause": "lebesgue-density",
+      "conclusion": "The result applies irrespective of the shape or smoothness of the density and depends only on the induced law μ.",
+      "definitions": "volume is real Lebesgue measure. withDensity with ENNReal.ofReal of the nonnegative real function gives integration against f.",
+      "dependencies": "A Lebesgue density can be represented by a nonnegative real-valued Borel version up to a null set. Every such induced measure is atomless.",
+      "hypotheses": "Measurable f and pointwise nonnegativity implement the density premise. Probability mass one provides its normalization.",
+      "nonvacuity": "The measurable nonnegative indicator of (0,1) integrates to one and induces an admissible common law.",
+      "quantifiers": "Quantifying over all density representatives and their associated laws covers every common law given by a nonnegative measurable density.",
+      "scope_and_credit": "ArXiv v2 §1 gives a density f and §4 uses the uniform density. The public upstream theorem covers this premise via atomlessness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 3 and n = 4 the source gives equality. At n = 2 the source gives Q_2 = 1, above 3/4, and the target correctly excludes it.",
+      "clause": "all-lengths-and-upper-bound",
+      "conclusion": "The direction is Q_n ≤ 3/(2n). Equality is allowed and the target is a positive universal proposition.",
+      "definitions": "godrecheLuckRecordProb is Q_n and the right-hand real expression divides 3 by the entire product 2n.",
+      "dependencies": "The bound involves only the frozen product-event definition and real arithmetic. The upstream theorem supplies a separate solution to this target.",
+      "hypotheses": "Every admissible positive iid density law is in scope, with no tail condition and no limit in sample length or a breadth parameter.",
+      "nonvacuity": "The source values Q_3 = 1/2 and Q_4 = 3/8 hold for the uniform law on (0,1), an admissible concrete test case.",
+      "quantifiers": "After the density and common-law binders, Lean quantifies universally over all natural n ≥ 3, matching the integer range in the statement.",
+      "scope_and_credit": "Godrèche and Luck propose the absolute upper bound in §6.6 p. 31 after the limiting equality on p. 30. TrureTuring supplies the later proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "144c8a3eb60ba14a675d7216ee47673e06736d80b587cddacc4cf1e938b2c638",
+  "repository": "lean4human/L4H-20261209-181423-F096-GodrecheLuckMovingAverageRecordBound",
+  "reviewer_operation": "site-review-npouzP-xFpuy5uDvuNHEIyODuZRIyDUPq9nO9ML-Cu4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target cover the width-two window definition, first complete window, strict record event, common iid product law, positive probability and nonnegative Lebesgue density assumptions, and the universal range and inequality. ArXiv:1907.07598v2 §1 pp. 1–3 supplies the setting, §2.6 establishes the boundary cases, and §6.6 pp. 30–31 distinguishes the fixed-length limiting value from the proposed finite-sample bound. Both decoded translations and the frozen README agree on these obligations. The separate statement on uniform convergence in n and the higher-window questions are outside this target.",
+  "source_digest": "751cc1487da9afe72ee8728a57478f6b8c6f3175a1e11bb43125419842b798ed",
+  "target_id": "proposition"
+}
